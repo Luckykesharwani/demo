@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Software Engineering – Unit 2 Answers (KCS 601)</title>
+<style>
+  body { font-family: Arial, sans-serif; font-size: 15px; line-height: 1.8; color: #222; margin: 0; padding: 0; background: #fff; }
+  .cover { background: #1a6b3c; color: #fff; padding: 60px 40px; text-align: center; }
+  .cover h1 { font-size: 26px; margin: 0 0 10px; }
+  .cover p { font-size: 14px; margin: 4px 0; opacity: 0.85; }
+  .toc { padding: 30px 50px; border-bottom: 2px solid #eee; }
+  .toc h2 { font-size: 18px; color: #1a6b3c; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin: 6px 0; }
+  .toc a { color: #1a6b3c; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .section { padding: 40px 50px; border-bottom: 1px solid #e0e0e0; }
+  .section:nth-child(even) { background: #fafafa; }
+  .q-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+  .q-num { background: #1a6b3c; color: #fff; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: bold; flex-shrink: 0; }
+  .q-title { font-size: 17px; font-weight: bold; color: #1a6b3c; line-height: 1.4; }
+  .tag { display: inline-block; background: #e0f4ea; color: #1a6b3c; font-size: 11px; padding: 3px 10px; border-radius: 12px; margin-left: 8px; font-weight: normal; vertical-align: middle; }
+  h3 { font-size: 15px; color: #444; margin: 18px 0 6px; border-left: 4px solid #1a6b3c; padding-left: 10px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  li { margin: 5px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 14px; }
+  th { background: #1a6b3c; color: #fff; padding: 9px 14px; text-align: left; }
+  td { padding: 8px 14px; border: 1px solid #ddd; }
+  tr:nth-child(even) td { background: #f0faf4; }
+  .box { background: #e8f7ee; border-left: 4px solid #1a6b3c; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; }
+  .box b { color: #1a6b3c; }
+  .diagram { background: #f8f8f8; border: 1px solid #ddd; padding: 14px 20px; border-radius: 8px; font-family: monospace; font-size: 13px; margin: 14px 0; line-height: 2; }
+  .tip { background: #fff8e1; border-left: 4px solid #f0a500; padding: 10px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 13px; }
+  .tip b { color: #b37000; }
+  footer { background: #1a6b3c; color: #fff; text-align: center; padding: 20px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Software Engineering (KCS 601)</h1>
+  <p>Unit 2 – Complete Answers in Simple &amp; Easy Language</p>
+  <p>United College of Engineering and Research, Prayagraj</p>
+  <p>Department of CSE / IT</p>
+</div>
+
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#q1">Significance of Requirement Engineering &amp; Problems in Formulation</a></li>
+    <li><a href="#q2">Requirement Elicitation &amp; Two Techniques</a></li>
+    <li><a href="#q3">Data Flow Diagram &amp; Data Dictionary</a></li>
+    <li><a href="#q4">Software Requirement Specification (SRS)</a></li>
+    <li><a href="#q5">Functional vs Non-Functional Requirements</a></li>
+    <li><a href="#q6">User vs System Requirements</a></li>
+    <li><a href="#q7">Primary Key, Secondary Key &amp; Foreign Key</a></li>
+    <li><a href="#q8">Degree of Relationship with Examples</a></li>
+    <li><a href="#q9">Software Quality Assurance (SQA) &amp; Verification vs Validation</a></li>
+    <li><a href="#q10">ISO 9000, Certification Process &amp; Benefits</a></li>
+  </ol>
+</div>
+
+<!-- Q1 -->
+<div class="section" id="q1">
+  <div class="q-header">
+    <div class="q-num">1</div>
+    <div class="q-title">Explain the significance and use of requirement engineering. What is the problem in the formulation of requirements? <span class="tag">Requirements</span></div>
+  </div>
+
+  <h3>What is Requirement Engineering?</h3>
+  <p>Requirement Engineering (RE) is the process of finding out, analyzing, documenting, and managing what a software system should do. It is the very first and most important step in software development. If requirements are wrong or unclear, the entire project can fail — no matter how well the code is written.</p>
+  <p>Think of it as writing a complete list of instructions before building a house. If the instructions are wrong, the house will be wrong too.</p>
+
+  <h3>Significance of Requirement Engineering</h3>
+  <ul>
+    <li><b>Prevents costly mistakes:</b> Errors in requirements are the most expensive to fix. Catching them early saves time and money. Studies show that fixing a bug found in requirements costs 100x less than fixing it after deployment.</li>
+    <li><b>Defines project scope:</b> RE clearly defines what the software will and will not do, preventing "scope creep" (uncontrolled expansion of project features).</li>
+    <li><b>Improves communication:</b> A well-documented requirement document serves as a common understanding between the client and development team.</li>
+    <li><b>Basis for all other activities:</b> Design, coding, testing, and maintenance are all based on the requirements. Good requirements = good foundation.</li>
+    <li><b>Customer satisfaction:</b> When requirements are properly gathered, the final product matches what the customer actually needs.</li>
+    <li><b>Helps in project planning:</b> Proper requirements help in estimating cost, time, and resources accurately.</li>
+  </ul>
+
+  <h3>Uses of Requirement Engineering</h3>
+  <ul>
+    <li>To understand what the customer wants.</li>
+    <li>To create the Software Requirement Specification (SRS) document.</li>
+    <li>To provide a contract between the developer and the client.</li>
+    <li>To guide the design and development process.</li>
+    <li>To provide a basis for testing — testers use requirements to write test cases.</li>
+  </ul>
+
+  <h3>Problems in Formulation of Requirements</h3>
+  <p>Gathering and writing requirements correctly is very difficult. Common problems include:</p>
+  <ul>
+    <li><b>Customers don't know what they want:</b> Many customers have a vague idea of what they need but cannot express it clearly. They may say "I want a system that works well" without specifying details.</li>
+    <li><b>Requirements keep changing:</b> As the project progresses, customers change their minds and want new features or modifications — called "requirement creep."</li>
+    <li><b>Communication gaps:</b> There is often a language barrier between technical developers and non-technical clients. What the client says and what the developer understands can be very different.</li>
+    <li><b>Incomplete requirements:</b> Customers often forget to mention requirements they consider "obvious," leading to missing features.</li>
+    <li><b>Conflicting requirements:</b> Different stakeholders (like the manager, finance team, and users) may have conflicting needs. It is difficult to satisfy everyone.</li>
+    <li><b>Ambiguous language:</b> Words like "fast," "user-friendly," or "secure" are vague. Without precise definitions, they mean different things to different people.</li>
+    <li><b>Verifiability issues:</b> Some requirements are hard to test. How do you verify "the system should be easy to use"?</li>
+  </ul>
+
+  <div class="tip"><b>Exam Tip:</b> Requirement Engineering is crucial because "a system built on wrong requirements will always fail, no matter how perfectly it is coded." Always start your answer with this idea.</div>
+</div>
+
+<!-- Q2 -->
+<div class="section" id="q2">
+  <div class="q-header">
+    <div class="q-num">2</div>
+    <div class="q-title">Define the term "Requirement Elicitation". Explain any two techniques in detail. <span class="tag">Requirements</span></div>
+  </div>
+
+  <h3>What is Requirement Elicitation?</h3>
+  <p>Requirement Elicitation is the process of gathering, collecting, and discovering the requirements of a software system from various sources — mainly from customers, end users, domain experts, and stakeholders. The word "elicit" means "to draw out" — so elicitation means drawing out information from people who know what the system should do.</p>
+  <p>It is the first step in Requirement Engineering. Without proper elicitation, developers would not know what to build.</p>
+  <p>Sources of requirements include: clients, end users, existing documents, existing systems, domain experts, and organizational policies.</p>
+
+  <h3>Technique 1 – Interviews</h3>
+  <p>An interview is a direct, face-to-face conversation between the requirements analyst and the stakeholders (customers, users, managers). The analyst asks questions and records the answers to understand what the system should do.</p>
+
+  <p><b>Types of Interviews:</b></p>
+  <ul>
+    <li><b>Structured Interview:</b> A fixed set of questions is prepared in advance. The analyst strictly follows the list. Good for gathering specific, factual information.</li>
+    <li><b>Unstructured Interview:</b> No fixed questions. The conversation flows freely based on what the stakeholder says. Good for exploring new ideas and discovering hidden requirements.</li>
+    <li><b>Semi-Structured:</b> A mix of both — some prepared questions, but the analyst is free to explore interesting topics that come up during conversation.</li>
+  </ul>
+
+  <p><b>Advantages of Interviews:</b></p>
+  <ul>
+    <li>Direct communication helps clarify doubts immediately.</li>
+    <li>Body language and tone of the interviewee can reveal unstated needs.</li>
+    <li>In-depth information can be gathered from experts.</li>
+    <li>Flexible — questions can be adjusted based on responses.</li>
+  </ul>
+
+  <p><b>Disadvantages:</b></p>
+  <ul>
+    <li>Time-consuming, especially for large projects with many stakeholders.</li>
+    <li>Stakeholders may not always express their needs clearly.</li>
+    <li>Requires skilled interviewers.</li>
+  </ul>
+
+  <p><b>Example:</b> A bank hires a software company to build an online banking system. The analyst interviews the bank manager, tellers, and customers to understand what features the system needs — like fund transfer, balance checking, loan applications, etc.</p>
+
+  <h3>Technique 2 – Questionnaires / Surveys</h3>
+  <p>A questionnaire is a set of written questions sent to many stakeholders at once. Respondents fill in their answers independently and return the form. This technique is very useful when there are a large number of users spread across different locations.</p>
+
+  <p><b>Types of Questions Used:</b></p>
+  <ul>
+    <li><b>Closed Questions:</b> Yes/No or multiple choice answers. Example: "Do you need a mobile app? Yes / No"</li>
+    <li><b>Open Questions:</b> Free text answers. Example: "What features would you like in the system?"</li>
+    <li><b>Rating Scale Questions:</b> "Rate the importance of this feature from 1 to 5."</li>
+  </ul>
+
+  <p><b>Advantages of Questionnaires:</b></p>
+  <ul>
+    <li>Can reach a large number of people quickly and cheaply.</li>
+    <li>Respondents can answer at their own time and pace.</li>
+    <li>Easy to analyze when closed questions are used.</li>
+    <li>Good for confirming or validating information gathered through interviews.</li>
+  </ul>
+
+  <p><b>Disadvantages:</b></p>
+  <ul>
+    <li>Cannot ask follow-up questions if an answer is unclear.</li>
+    <li>Response rate may be low — people may ignore or forget to fill the form.</li>
+    <li>Open-ended answers can be difficult to analyze.</li>
+  </ul>
+
+  <p><b>Example:</b> A hospital wants to develop a patient management system. The development team sends questionnaires to 200 doctors, nurses, and administrative staff across different departments to understand their needs.</p>
+
+  <div class="tip"><b>Exam Tip:</b> Other elicitation techniques (in case asked for more) include: Workshops/JAD sessions, Observation/Ethnography, Prototyping, Document Analysis, and Brainstorming.</div>
+</div>
+
+<!-- Q3 -->
+<div class="section" id="q3">
+  <div class="q-header">
+    <div class="q-num">3</div>
+    <div class="q-title">Write short note on: (i) Data Flow Diagram &nbsp; (ii) Data Dictionary <span class="tag">Diagrams</span></div>
+  </div>
+
+  <h3>(i) Data Flow Diagram (DFD)</h3>
+  <p>A Data Flow Diagram (DFD) is a graphical representation that shows how data flows through a system. It shows where data comes from, where it goes, what processes it passes through, and where it is stored. It does NOT show how the system works internally — only how data moves through it.</p>
+  <p>DFDs are used during the requirements and design phases to model and communicate the system's data flow in a simple visual format.</p>
+
+  <p><b>4 Basic Components of a DFD:</b></p>
+  <table>
+    <tr><th>Symbol</th><th>Name</th><th>Meaning</th></tr>
+    <tr><td>Rectangle / Square</td><td>External Entity</td><td>A person or system outside the software that sends or receives data (e.g., Customer, Bank)</td></tr>
+    <tr><td>Circle / Oval</td><td>Process</td><td>A function or action that transforms input data into output data (e.g., Validate Login)</td></tr>
+    <tr><td>Arrow / Line</td><td>Data Flow</td><td>Shows the direction in which data moves between entities, processes, and stores</td></tr>
+    <tr><td>Open Rectangle</td><td>Data Store</td><td>A place where data is stored (e.g., a database table, a file)</td></tr>
+  </table>
+
+  <p><b>Levels of DFD:</b></p>
+  <ul>
+    <li><b>Level 0 (Context Diagram):</b> The highest level — shows the entire system as one single process with its external entities. Very simple overview.</li>
+    <li><b>Level 1 DFD:</b> Breaks down the main process into sub-processes. Shows more detail.</li>
+    <li><b>Level 2 DFD:</b> Further breaks down each sub-process into even more detailed processes.</li>
+  </ul>
+
+  <h3>Example – Online Shopping System DFD (Level 0)</h3>
+  <div class="diagram">
+    Customer ──── Order Details ────→ [ Process Order ] ────→ Order Confirmation ──── Customer<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|| Product Database ||
+  </div>
+
+  <p><b>Advantages of DFD:</b></p>
+  <ul>
+    <li>Easy to understand — even non-technical people can read a DFD.</li>
+    <li>Provides a clear picture of how data moves through the system.</li>
+    <li>Helps identify missing data flows or processes.</li>
+    <li>Useful for communication between analysts and customers.</li>
+  </ul>
+
+  <h3>(ii) Data Dictionary</h3>
+  <p>A Data Dictionary is a structured document that defines all the data elements used in a system. It is like a dictionary for data — just as a regular dictionary tells you the meaning of words, a data dictionary tells you the meaning, format, and rules for every piece of data in the system.</p>
+  <p>It is created alongside DFDs to explain what each data flow, data store, and process contains in detail.</p>
+
+  <p><b>What a Data Dictionary Contains:</b></p>
+  <ul>
+    <li><b>Name:</b> The name of the data element (e.g., CustomerName).</li>
+    <li><b>Description:</b> What the data element represents.</li>
+    <li><b>Data Type:</b> The type of data (Integer, String, Date, Boolean, etc.).</li>
+    <li><b>Length / Size:</b> Maximum number of characters or digits.</li>
+    <li><b>Valid Values:</b> Allowed values or range (e.g., Age must be between 0 and 120).</li>
+    <li><b>Default Value:</b> The value used if none is provided.</li>
+  </ul>
+
+  <h3>Example Data Dictionary Entry</h3>
+  <table>
+    <tr><th>Field</th><th>Details</th></tr>
+    <tr><td>Name</td><td>CustomerAge</td></tr>
+    <tr><td>Description</td><td>Age of the customer in years</td></tr>
+    <tr><td>Data Type</td><td>Integer</td></tr>
+    <tr><td>Length</td><td>3 digits</td></tr>
+    <tr><td>Valid Values</td><td>1 to 120</td></tr>
+    <tr><td>Default Value</td><td>None (mandatory field)</td></tr>
+  </table>
+
+  <p><b>Advantages of Data Dictionary:</b></p>
+  <ul>
+    <li>Eliminates confusion about what each data element means.</li>
+    <li>Ensures consistency — all developers use data in the same format.</li>
+    <li>Helps in database design and validation.</li>
+    <li>Acts as a reference document for the entire development team.</li>
+  </ul>
+
+  <div class="box"><b>Connection between DFD and Data Dictionary:</b> DFD shows WHAT data flows in the system. Data Dictionary explains WHAT THAT DATA MEANS. They are always used together for complete system documentation.</div>
+</div>
+
+<!-- Q4 -->
+<div class="section" id="q4">
+  <div class="q-header">
+    <div class="q-num">4</div>
+    <div class="q-title">What is Software Requirement Specification (SRS)? List advantages of SRS standards. Explain at least three types of SRS. Why is SRS known as the black box specification of a system? <span class="tag">SRS</span></div>
+  </div>
+
+  <h3>What is SRS?</h3>
+  <p>SRS stands for <b>Software Requirement Specification</b>. It is a complete, formal document that describes what a software system should do — its functions, performance, constraints, and interfaces. It is written after requirements are gathered and serves as the official agreement between the client and the development team.</p>
+  <p>The SRS is like a blueprint for software. Just as architects create blueprints before construction, software engineers create an SRS before coding begins.</p>
+
+  <h3>Contents of a Typical SRS Document</h3>
+  <ul>
+    <li>Introduction and purpose of the system.</li>
+    <li>Overall system description.</li>
+    <li>Functional requirements (what the system will do).</li>
+    <li>Non-functional requirements (performance, security, reliability).</li>
+    <li>External interface requirements (how the system interacts with hardware, other software).</li>
+    <li>Constraints and assumptions.</li>
+  </ul>
+
+  <h3>Advantages of SRS Standards</h3>
+  <ul>
+    <li><b>Clear communication:</b> Provides a single reference document for developers, testers, clients, and managers — everyone understands the same thing.</li>
+    <li><b>Reduces development cost:</b> Errors caught at the requirements stage are far cheaper to fix than those caught during testing or after deployment.</li>
+    <li><b>Basis for testing:</b> Testers use the SRS to create test cases — ensuring the software is tested against what was promised.</li>
+    <li><b>Legal agreement:</b> SRS acts as a contract between client and developer. It protects both parties.</li>
+    <li><b>Project planning:</b> Managers use SRS to estimate project cost, time, and resources.</li>
+    <li><b>Reduces ambiguity:</b> Clear and precise language in SRS prevents misunderstandings.</li>
+    <li><b>Reference for maintenance:</b> During maintenance, the SRS helps developers understand original requirements and avoid breaking existing functionality.</li>
+  </ul>
+
+  <h3>Three Types of SRS</h3>
+
+  <p><b>Type 1 – Informal SRS:</b></p>
+  <p>Written in simple natural language (like English). No special notation or format is used. Easy for non-technical stakeholders to read and understand. However, it can be ambiguous — different people may interpret the same sentence differently.</p>
+  <p><b>Example:</b> "The system should allow users to log in using their username and password."</p>
+
+  <p><b>Type 2 – Structured / Semi-Formal SRS:</b></p>
+  <p>Uses a structured format with templates, tables, diagrams (like DFDs, use case diagrams), and standardized sections. Reduces ambiguity compared to informal SRS. This is the most commonly used type in industry.</p>
+  <p><b>Example:</b> IEEE 830 standard format — uses numbered sections for Functional Requirements, Non-Functional Requirements, Constraints, etc.</p>
+
+  <p><b>Type 3 – Formal SRS:</b></p>
+  <p>Uses mathematical notations and formal specification languages (like Z notation, VDM, or Petri nets) to describe requirements with complete precision. Completely unambiguous — every requirement has exactly one interpretation. However, it requires specialized training to read and write.</p>
+  <p><b>Example:</b> Used in safety-critical systems like nuclear plant control software, aircraft control systems, or medical devices where no ambiguity is allowed.</p>
+
+  <h3>Why is SRS Called the "Black Box" Specification?</h3>
+  <p>The SRS is called the <b>Black Box Specification</b> of a system because:</p>
+  <ul>
+    <li>A black box is something where you can see the <b>inputs and outputs</b> but you cannot see what happens <b>inside</b>.</li>
+    <li>Similarly, the SRS describes <b>WHAT</b> the system should do — it specifies the inputs the system will receive and the outputs it should produce.</li>
+    <li>But the SRS does NOT describe <b>HOW</b> the system will do it — the internal working, algorithms, code structure, and design are NOT part of the SRS.</li>
+    <li>The internal design is decided later during the System Design phase.</li>
+  </ul>
+
+  <div class="box">
+    <b>Simple Example:</b> SRS for a calculator says "When the user presses 2 + 3 = , the system should display 5." It does NOT say how the addition is computed internally. That is the black box concept — visible inputs and outputs, hidden internals.
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="section" id="q5">
+  <div class="q-header">
+    <div class="q-num">5 &amp; 6</div>
+    <div class="q-title">Differentiate between: Functional and Non-Functional Requirements &nbsp;|&nbsp; User and System Requirements <span class="tag">Requirements</span></div>
+  </div>
+
+  <h3>Part A – Functional vs Non-Functional Requirements</h3>
+
+  <p><b>Functional Requirements</b> describe what the system should DO — the specific behaviors, features, and functions of the software. They define the system's actions in response to particular inputs.</p>
+  <p><b>Non-Functional Requirements</b> describe HOW WELL the system should do it — the quality attributes like performance, security, reliability, and usability. They set standards and constraints on the system.</p>
+
+  <table>
+    <tr><th>Aspect</th><th>Functional Requirements</th><th>Non-Functional Requirements</th></tr>
+    <tr><td>Definition</td><td>What the system should do</td><td>How well the system should do it</td></tr>
+    <tr><td>Focus</td><td>System behavior and features</td><td>System quality and performance</td></tr>
+    <tr><td>Easy to test?</td><td>Yes — can be directly tested</td><td>Sometimes hard to measure precisely</td></tr>
+    <tr><td>Mandatory?</td><td>Yes, must be implemented</td><td>Yes, but defines acceptable thresholds</td></tr>
+    <tr><td>Example 1</td><td>User can log in with email and password</td><td>Login page must load within 2 seconds</td></tr>
+    <tr><td>Example 2</td><td>System sends an email on order confirmation</td><td>System must be available 99.9% of the time</td></tr>
+    <tr><td>Example 3</td><td>Admin can add, edit, delete products</td><td>Only authorized users can access admin panel (Security)</td></tr>
+  </table>
+
+  <p><b>Types of Non-Functional Requirements:</b></p>
+  <ul>
+    <li><b>Performance:</b> Speed, response time (e.g., the system should handle 1000 users at the same time).</li>
+    <li><b>Reliability:</b> System should work without failure (e.g., 99.9% uptime).</li>
+    <li><b>Usability:</b> System should be easy to use (e.g., a new user should learn basic functions in 30 minutes).</li>
+    <li><b>Security:</b> System should protect data (e.g., all passwords must be encrypted).</li>
+    <li><b>Maintainability:</b> System should be easy to update and fix.</li>
+    <li><b>Portability:</b> System should work on different platforms (Windows, Mac, Linux).</li>
+  </ul>
+
+  <div class="tip"><b>Exam Tip:</b> A simple way to remember — Functional = Features (what it does). Non-Functional = Quality (how well it does it).</div>
+
+  <h3>Part B – User Requirements vs System Requirements</h3>
+
+  <p><b>User Requirements</b> are high-level, simple descriptions of what the users expect the system to do. They are written in plain, non-technical language so that customers and users can easily understand them. They describe the system from the user's point of view.</p>
+
+  <p><b>System Requirements</b> are detailed, technical descriptions of the system's functions, services, and constraints. They are written for the development team — developers, architects, and testers. They provide the precise details needed to actually build the system.</p>
+
+  <table>
+    <tr><th>Aspect</th><th>User Requirements</th><th>System Requirements</th></tr>
+    <tr><td>Audience</td><td>Written for clients and end users</td><td>Written for developers and testers</td></tr>
+    <tr><td>Language</td><td>Simple, non-technical language</td><td>Technical, precise, detailed language</td></tr>
+    <tr><td>Level of detail</td><td>High-level, abstract</td><td>Low-level, detailed and specific</td></tr>
+    <tr><td>Format</td><td>Plain English paragraphs or bullet points</td><td>Structured documents, tables, diagrams</td></tr>
+    <tr><td>Example (Login)</td><td>"Users should be able to log into the system securely."</td><td>"The system shall authenticate users using a SHA-256 encrypted password stored in the Users table. Failed login attempts exceeding 5 shall lock the account for 30 minutes."</td></tr>
+  </table>
+
+  <div class="box"><b>Key Idea:</b> User requirements are the WHAT (from the user's perspective). System requirements are the PRECISE HOW (from the developer's perspective). System requirements are derived from user requirements by adding technical detail.</div>
+</div>
+
+<!-- Q7 -->
+<div class="section" id="q7">
+  <div class="q-header">
+    <div class="q-num">8</div>
+    <div class="q-title">Differentiate between: (i) Primary Key &nbsp; (ii) Secondary Key &nbsp; (iii) Foreign Key <span class="tag">Database</span></div>
+  </div>
+
+  <h3>Introduction to Keys in Database</h3>
+  <p>In a database, a <b>key</b> is an attribute (column) or a combination of attributes that is used to uniquely identify records in a table or to create relationships between tables. Understanding keys is fundamental to database design.</p>
+
+  <h3>(i) Primary Key</h3>
+  <p>A <b>Primary Key</b> is a column (or combination of columns) in a table that uniquely identifies each row in that table. Every table must have one primary key, and no two rows can have the same primary key value. A primary key can never be NULL (empty).</p>
+  <ul>
+    <li>It must be unique — no two records can have the same primary key.</li>
+    <li>It cannot be NULL — it must always have a value.</li>
+    <li>There can be only ONE primary key per table.</li>
+  </ul>
+  <p><b>Example:</b> In a Student table, <b>StudentID</b> can be the primary key. Each student has a unique ID. No two students share the same ID. The ID can never be blank.</p>
+  <div class="diagram">
+    Students Table:<br>
+    | <b>StudentID (PK)</b> | Name    | Age |<br>
+    | 101              | Rahul   | 20  |<br>
+    | 102              | Priya   | 21  |<br>
+    | 103              | Amit    | 22  |
+  </div>
+
+  <h3>(ii) Secondary Key (Alternate Key)</h3>
+  <p>A <b>Secondary Key</b> (also called an Alternate Key) is any candidate key that was NOT chosen as the primary key. It can also uniquely identify records but is kept as a backup or alternative identifier. It can be used for searching and indexing purposes.</p>
+  <ul>
+    <li>It is unique (like a primary key) but it is not the main identifier.</li>
+    <li>Used for searching records using a different attribute.</li>
+    <li>A table can have multiple secondary keys.</li>
+  </ul>
+  <p><b>Example:</b> In the Student table, if <b>StudentID</b> is the primary key, then <b>Email</b> could be a secondary key — since each student also has a unique email address. But we chose StudentID as the primary key, so Email becomes a secondary key.</p>
+  <div class="diagram">
+    | StudentID (PK) | Name  | <b>Email (Secondary Key)</b>     | Age |<br>
+    | 101            | Rahul | rahul@example.com           | 20  |<br>
+    | 102            | Priya | priya@example.com           | 21  |
+  </div>
+
+  <h3>(iii) Foreign Key</h3>
+  <p>A <b>Foreign Key</b> is a column in one table that refers to the Primary Key of another table. It is used to create a relationship (link) between two tables. It ensures data consistency — you cannot add a value in the foreign key column that doesn't exist in the referenced primary key.</p>
+  <ul>
+    <li>It is used to link two tables together.</li>
+    <li>The value in the foreign key must exist in the referenced primary key (or be NULL).</li>
+    <li>It enforces referential integrity in the database.</li>
+  </ul>
+  <p><b>Example:</b> In an Orders table, <b>CustomerID</b> is a foreign key that refers to the CustomerID (primary key) in the Customers table. This links each order to the customer who placed it.</p>
+  <div class="diagram">
+    Customers Table:          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  Orders Table:<br>
+    | <b>CustomerID (PK)</b> | Name |  &nbsp;&nbsp;| OrderID | <b>CustomerID (FK)</b> | Amount |<br>
+    | 1              | Rahul|  &nbsp;&nbsp;| 1001    | 1              | ₹500   |<br>
+    | 2              | Priya|  &nbsp;&nbsp;| 1002    | 2              | ₹300   |
+  </div>
+
+  <h3>Comparison Table</h3>
+  <table>
+    <tr><th>Aspect</th><th>Primary Key</th><th>Secondary Key</th><th>Foreign Key</th></tr>
+    <tr><td>Purpose</td><td>Uniquely identifies each row</td><td>Alternative unique identifier</td><td>Links two tables together</td></tr>
+    <tr><td>Uniqueness</td><td>Must be unique</td><td>Must be unique</td><td>May have duplicate values</td></tr>
+    <tr><td>NULL allowed?</td><td>No</td><td>Usually No</td><td>Yes (sometimes)</td></tr>
+    <tr><td>Count per table</td><td>Only one</td><td>Can be many</td><td>Can be many</td></tr>
+    <tr><td>Example</td><td>StudentID</td><td>Email</td><td>CourseID in Student table</td></tr>
+  </table>
+</div>
+
+<!-- Q8 -->
+<div class="section" id="q8">
+  <div class="q-header">
+    <div class="q-num">9</div>
+    <div class="q-title">What is the degree of relationship? Give an example of each relationship degree. <span class="tag">Database</span></div>
+  </div>
+
+  <h3>What is the Degree of Relationship?</h3>
+  <p>The <b>degree of a relationship</b> in a database refers to the number of entity types (tables) that participate in a relationship. In simpler words, it tells us "how many tables are connected in a given relationship."</p>
+  <p>In Entity-Relationship (ER) modeling, relationships are used to show how different entities (like Student, Course, Teacher) are connected to each other.</p>
+
+  <h3>Types of Relationship Degrees</h3>
+
+  <h3>1. Unary Relationship (Degree 1)</h3>
+  <p>A <b>Unary relationship</b> is when an entity is related to itself. Only ONE entity type participates in the relationship. This is also called a recursive relationship.</p>
+  <p><b>Example:</b> In an Employee table, an employee can be the <b>manager</b> of another employee. Both the manager and the subordinate are from the same Employee entity. The relationship "manages" connects Employee to Employee.</p>
+  <div class="diagram">
+    [Employee] ──── manages ──── [Employee]<br>
+    (Manager) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (Subordinate)
+  </div>
+  <p>Other example: A person "is married to" another person — both are from the same Person entity.</p>
+
+  <h3>2. Binary Relationship (Degree 2)</h3>
+  <p>A <b>Binary relationship</b> is the most common type. It involves exactly TWO different entity types. Most real-world relationships are binary.</p>
+  <p><b>Example:</b> A Student <b>enrolls in</b> a Course. Two entities — Student and Course — are connected by the "enrolls in" relationship.</p>
+  <div class="diagram">
+    [Student] ──── enrolls in ──── [Course]
+  </div>
+  <p>Other examples:</p>
+  <ul>
+    <li>Teacher <b>teaches</b> Subject.</li>
+    <li>Customer <b>places</b> Order.</li>
+    <li>Employee <b>works in</b> Department.</li>
+  </ul>
+
+  <h3>3. Ternary Relationship (Degree 3)</h3>
+  <p>A <b>Ternary relationship</b> involves exactly THREE different entity types participating in the same relationship simultaneously. It is used when a relationship cannot be fully expressed using just two entities.</p>
+  <p><b>Example:</b> A Doctor <b>prescribes</b> a Medicine to a Patient. All three — Doctor, Medicine, and Patient — must be part of the same relationship because the prescription only makes sense when all three are involved together.</p>
+  <div class="diagram">
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Doctor]<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|<br>
+    [Patient] ── prescribes ── [Medicine]
+  </div>
+  <p>Another example: A Supplier <b>supplies</b> a Part to a Project. (Supplier, Part, Project — all three are needed to fully describe the supply relationship.)</p>
+
+  <h3>Summary Table</h3>
+  <table>
+    <tr><th>Degree</th><th>Name</th><th>Entities Involved</th><th>Example</th></tr>
+    <tr><td>1</td><td>Unary</td><td>1 entity with itself</td><td>Employee manages Employee</td></tr>
+    <tr><td>2</td><td>Binary</td><td>2 different entities</td><td>Student enrolls in Course</td></tr>
+    <tr><td>3</td><td>Ternary</td><td>3 different entities</td><td>Doctor prescribes Medicine to Patient</td></tr>
+  </table>
+
+  <div class="tip"><b>Exam Tip:</b> Binary relationships are the most commonly asked and most common in real life. Always explain all three with clear diagrams and examples.</div>
+</div>
+
+<!-- Q9 -->
+<div class="section" id="q9">
+  <div class="q-header">
+    <div class="q-num">10</div>
+    <div class="q-title">Explain Software Quality Assurance (SQA) in brief. Also differentiate between Verification and Validation. <span class="tag">Quality</span></div>
+  </div>
+
+  <h3>What is Software Quality Assurance (SQA)?</h3>
+  <p>Software Quality Assurance (SQA) is a systematic set of activities and processes that ensure the software being developed is of high quality — that it works correctly, meets all requirements, and is reliable. SQA is not just about testing the final product — it covers the entire software development process from beginning to end.</p>
+  <p>The goal of SQA is to <b>prevent defects</b> from occurring in the first place, rather than just finding them after the fact. SQA monitors the process and ensures that the right practices are followed at every stage.</p>
+
+  <h3>Key SQA Activities</h3>
+  <ul>
+    <li><b>Process definition and standards:</b> Define coding standards, review procedures, and testing protocols that the team must follow.</li>
+    <li><b>Reviews and audits:</b> Regular inspections of documents, code, and processes to check for errors and deviations from standards.</li>
+    <li><b>Testing:</b> Unit testing, integration testing, system testing, and acceptance testing to verify that the software works correctly.</li>
+    <li><b>Defect tracking:</b> Recording, monitoring, and resolving all bugs and issues found during development and testing.</li>
+    <li><b>Change control:</b> Managing changes to requirements and code to ensure they don't introduce new errors.</li>
+    <li><b>Documentation:</b> Ensuring all software activities are properly documented for future reference and maintenance.</li>
+    <li><b>Training:</b> Ensuring developers and testers are properly trained in quality practices.</li>
+  </ul>
+
+  <h3>Why is SQA Important?</h3>
+  <ul>
+    <li>Reduces the number of bugs in the final software.</li>
+    <li>Saves time and money by catching problems early.</li>
+    <li>Builds customer trust — reliable software means satisfied customers.</li>
+    <li>Improves the overall development process over time.</li>
+    <li>Critical for safety-critical systems (medical, aviation, nuclear) where bugs can be life-threatening.</li>
+  </ul>
+
+  <h3>Verification vs Validation</h3>
+  <p>Verification and Validation are two important SQA concepts that are often confused. Here is the difference:</p>
+
+  <p><b>Verification</b> answers the question: <i>"Are we building the product RIGHT?"</i> It checks whether the software is being developed correctly according to the specified requirements and design documents. It is done without running the software — by reviewing documents, code, and design.</p>
+
+  <p><b>Validation</b> answers the question: <i>"Are we building the RIGHT product?"</i> It checks whether the final software actually satisfies the customer's real needs. It is done by running the software and testing it with actual users.</p>
+
+  <table>
+    <tr><th>Aspect</th><th>Verification</th><th>Validation</th></tr>
+    <tr><td>Question asked</td><td>Are we building the product right?</td><td>Are we building the right product?</td></tr>
+    <tr><td>Focus</td><td>Process (are we following the right steps?)</td><td>Product (does the final software work for users?)</td></tr>
+    <tr><td>When done?</td><td>During development (throughout all phases)</td><td>At the end, when software is complete</td></tr>
+    <tr><td>Methods used</td><td>Reviews, walkthroughs, inspections, audits</td><td>Testing, user acceptance testing (UAT)</td></tr>
+    <tr><td>Software needed?</td><td>No — done on documents and code reviews</td><td>Yes — actual running software is needed</td></tr>
+    <tr><td>Example</td><td>Reviewing the SRS document for completeness</td><td>User tests the login feature and confirms it works</td></tr>
+    <tr><td>Done by</td><td>Quality team / developers</td><td>Testers and end users</td></tr>
+  </table>
+
+  <div class="box">
+    <b>Easy Way to Remember:</b><br>
+    Verification = Internal check (team checks its own work)<br>
+    Validation = External check (user confirms the product meets their needs)
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="section" id="q10">
+  <div class="q-header">
+    <div class="q-num">11</div>
+    <div class="q-title">What is ISO 9000? Explain the process of certification and its benefits in brief. <span class="tag">Quality Standards</span></div>
+  </div>
+
+  <h3>What is ISO 9000?</h3>
+  <p>ISO 9000 is an international standard for Quality Management Systems (QMS). "ISO" stands for International Organization for Standardization — a worldwide body that creates standards to ensure products and services are consistent, safe, and of high quality.</p>
+  <p>ISO 9000 is not specific to software — it is a family of standards applicable to any organization (manufacturing, services, IT, healthcare, etc.) that wants to demonstrate that it follows a structured, high-quality process for producing its products or services.</p>
+  <p>The most important and widely used standard in this family is <b>ISO 9001</b>, which specifies the requirements for a Quality Management System.</p>
+
+  <h3>Key Principles of ISO 9000</h3>
+  <ul>
+    <li><b>Customer focus:</b> Always understand and meet customer needs and expectations.</li>
+    <li><b>Leadership:</b> Management must be committed to quality.</li>
+    <li><b>People involvement:</b> All employees participate in quality improvement.</li>
+    <li><b>Process approach:</b> Define and follow consistent processes for all work.</li>
+    <li><b>Continuous improvement:</b> Always seek to improve processes and outcomes.</li>
+    <li><b>Evidence-based decisions:</b> Decisions should be based on data and facts.</li>
+    <li><b>Relationship management:</b> Maintain good relationships with suppliers and partners.</li>
+  </ul>
+
+  <h3>ISO 9000 Certification Process</h3>
+  <p>Getting ISO 9000 certified is a formal process that proves your organization meets international quality standards. Here are the steps:</p>
+
+  <ol>
+    <li><b>Understand the Standard:</b> The organization first studies the ISO 9001 requirements to understand what is expected — what processes, documentation, and practices are needed.</li>
+    <li><b>Gap Analysis:</b> Compare the organization's current practices against ISO 9001 requirements. Identify what is already good and what needs to be improved or added.</li>
+    <li><b>Implement Quality Management System (QMS):</b> Make all the necessary changes — define processes, write procedures, train employees, and create required documentation (quality manual, procedures, records).</li>
+    <li><b>Internal Audit:</b> The organization conducts its own internal audit to check if all ISO requirements are being followed. Any issues found are fixed before the external audit.</li>
+    <li><b>Choose a Certification Body:</b> Select an accredited third-party certification body (auditor) approved to grant ISO certifications.</li>
+    <li><b>External Audit (Stage 1 – Document Review):</b> The external auditors review the organization's documentation to check if the QMS is properly defined.</li>
+    <li><b>External Audit (Stage 2 – On-Site Audit):</b> Auditors visit the organization and verify that the documented processes are actually being followed in practice. They interview staff and examine records.</li>
+    <li><b>Certification Granted:</b> If all requirements are met, the certification body issues an ISO 9001 certificate. This is valid for 3 years.</li>
+    <li><b>Surveillance Audits:</b> During the 3-year period, the certification body conducts annual surveillance audits to ensure the organization maintains its quality standards.</li>
+    <li><b>Renewal:</b> After 3 years, a full re-certification audit is conducted to renew the certificate.</li>
+  </ol>
+
+  <h3>Benefits of ISO 9000 Certification</h3>
+  <ul>
+    <li><b>International recognition:</b> ISO certification is recognized worldwide. It opens doors to international markets and contracts.</li>
+    <li><b>Improved quality:</b> Systematic processes lead to fewer errors, defects, and rework.</li>
+    <li><b>Customer confidence:</b> Customers trust ISO-certified organizations because they know quality is guaranteed.</li>
+    <li><b>Competitive advantage:</b> Many large companies and governments require suppliers to be ISO certified — making it a business necessity.</li>
+    <li><b>Better internal processes:</b> Documenting and standardizing processes makes them more efficient and easier to train new employees on.</li>
+    <li><b>Reduced costs:</b> Fewer defects and less rework save significant money over time.</li>
+    <li><b>Continuous improvement culture:</b> ISO 9000 encourages organizations to always look for ways to do better.</li>
+    <li><b>Employee motivation:</b> Clearly defined roles, responsibilities, and processes reduce confusion and increase job satisfaction.</li>
+  </ul>
+
+  <div class="tip"><b>Exam Tip:</b> ISO 9000 is a QUALITY MANAGEMENT standard — not specifically for software. But it is widely used in software companies. ISO 9001 is the specific certifiable standard within the ISO 9000 family. Always mention ISO 9001 when talking about certification.</div>
+</div>
+
+<footer>
+  Software Engineering (KCS 601) – Unit 2 | All the Best for Your Exam! 🎓
+</footer>
+
+</body>
+</html>
